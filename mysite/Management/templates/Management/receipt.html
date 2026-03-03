@@ -1,0 +1,22 @@
+<h1>Receipt</h1>
+
+<p>Customer: {{ customer_name }}</p>
+<p>Date: {{ order_date }}</p>
+
+<hr>
+
+{% for item in order_items %}
+    <p>
+        Item: {{ item.item_name }} <br>
+        Purchased Quantity: {{ item.purchased_quantity }} <br>
+        Price: {{ item.price }} <br>
+        Remaining Stock: {{ item.remaining_stock }}  
+    </p>
+    <hr>
+{% endfor %}
+
+<h3>Total Price: {{ total_price }}</h3>
+
+<a href="{% url 'create_loan' order_id=order.id %}">
+    <button>Request Loan</button>
+</a>

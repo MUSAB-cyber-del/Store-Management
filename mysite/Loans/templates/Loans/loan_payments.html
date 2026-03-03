@@ -1,0 +1,31 @@
+<!-- Loans/templates/Loans/loan_payments.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Payments</title>
+</head>
+<body>
+    <h1>Payments for Loan #{{ loan.id }}</h1>
+
+    {% if payments %}
+        <table border="1">
+            <tr>
+                <th>Payment ID</th>
+                <th>Amount Paid</th>
+                <th>Date</th>
+            </tr>
+            {% for payment in payments %}
+            <tr>
+                <td>{{ payment.id }}</td>
+                <td>${{ payment.amount_paid }}</td>
+                <td>{{ payment.payment_date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No payments made yet.</p>
+    {% endif %}
+
+    <p><a href="{% url 'loan_detail' loan.id %}">Back to Loan Detail</a></p>
+</body>
+</html>

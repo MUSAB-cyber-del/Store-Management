@@ -1,0 +1,22 @@
+<!-- Loans/templates/Loans/loan_receipt.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Receipt</title>
+</head>
+<body>
+    <h1>Loan Request Submitted</h1>
+
+    <p><strong>Loan ID:</strong> {{ loan.id }}</p>
+    <p><strong>Order ID:</strong> {{ loan.order.id }}</p>
+    <p><strong>Loan Amount:</strong> ${{ loan.loan_amount }}</p>
+    <p><strong>Duration (months):</strong> {{ loan.duration_months }}</p>
+    <p><strong>Interest Rate:</strong> {{ loan.interest_rate }}%</p>
+    <p><strong>Total Payable:</strong> ${{ loan.total_payable }}</p>
+    <p><strong>Status:</strong> {{ loan.status }}</p>
+
+    <form action="{% url 'loan_list' %}" method="get">
+        <button type="submit">Go to Loan List</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!-- Loans/templates/Loans/loan_detail.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Detail</title>
+</head>
+<body>
+    <h1>Loan #{{ loan.id }} Details</h1>
+    <p>Order ID: {{ loan.order.id }}</p>
+    <p>Loan Amount: ${{ loan.loan_amount }}</p>
+    <p>Interest Rate: {{ loan.interest_rate|floatformat:2 }}</p>
+    <p>Total Repayable: ${{ loan.total_repayable|floatformat:2 }}</p>
+    <p>Loan Date: {{ loan.loan_date }}</p>
+
+    <h2>Payments</h2>
+    {% if payments %}
+        <ul>
+        {% for payment in payments %}
+            <li>${{ payment.amount_paid }} on {{ payment.payment_date }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No payments made yet.</p>
+    {% endif %}
+    <p><a href="{% url 'loan_list' %}">Back to Loans List</a></p>
+</body>
+</html>

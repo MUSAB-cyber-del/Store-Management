@@ -1,0 +1,39 @@
+<h1>Your Cart</h1>
+
+{% if cart_items %}
+
+    {% for item in cart_items %}
+        <hr>
+        <p>
+            Item: {{ item.name }} <br>
+            Quantity: {{ item.quantity }} <br>
+            Price: {{ item.price }} <br>
+            Total: {{ item.total }} <br>
+            Remaining Stock: {{ item.remaining_stock }}
+        </p>
+
+        <a href="{% url 'remove_cart_item' item.id %}">
+            <button>Remove Item</button>
+        </a>
+
+    {% endfor %}
+
+    <hr>
+    <h3>Total Bill: {{ total_price }}</h3>
+
+    <a href="{% url 'checkout' %}">
+        <button>Proceed to Checkout</button>
+    </a>
+
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+
+<hr>
+<a href="{% url 'item_list' %}">
+    <button>Continue Shopping</button>
+</a>
+
+<a href="{% url 'checkout' %}">
+    <button>Generate Bill</button>
+    

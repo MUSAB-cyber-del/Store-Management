@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Loan</title>
+</head>
+<body>
+    <h2>Create Loan for Order #{{ order.id }}</h2>
+
+    <p>Order ID: {{ order.id }}</p>
+    <p>Total Price: ${{ order.total_price }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Duration (Months):</label>
+        <input type="number" name="duration_months" value="1" min="1" required><br><br>
+
+        <label>Interest Rate (%):</label>
+        <input type="number" name="interest_rate" value="5.0" step="0.1" required><br><br>
+
+        <input type="submit" value="Submit Loan Request">
+    </form>
+</body>
+</html>

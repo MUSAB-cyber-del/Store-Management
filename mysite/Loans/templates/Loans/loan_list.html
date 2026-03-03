@@ -1,0 +1,36 @@
+<!-- Loans/templates/Loans/loan_list.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loans List</title>
+</head>
+<body>
+    <h1>All Loans</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Loan ID</th>
+            <th>Order ID</th>
+            <th>Loan Amount</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for loan in loans %}
+        <tr>
+            <td>{{ loan.id }}</td>
+            <td>{{ loan.order.id }}</td>
+            <td>${{ loan.loan_amount }}</td>
+            <td>{{ loan.status }}</td>
+            <td>
+                <a href="{% url 'loan_detail' loan.id %}">View Details</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No loans available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{% url 'item_list' %}">Back to Items</a></p>
+</body>
+</html>

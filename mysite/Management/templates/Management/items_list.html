@@ -1,0 +1,26 @@
+<h1>Available Items</h1>
+
+{% for item in items %}
+    <hr>
+
+    <p>
+        Name: {{ item.Item_name }} <br>
+        Price: {{ item.Item_price }} <br>
+        Stock: {{ item.Item_Quantity }} <br>
+
+        Selected Quantity:
+        <strong>{{ item.selected_quantity }}</strong>
+    </p>
+
+    <a href="{% url 'create_order' item.id %}">
+        <button>Add to Cart</button>
+    </a>
+
+{% endfor %}
+
+<a href="{% url 'checkout' %}">
+    <button>Generate Bill</button>
+</a>
+<a href="{% url 'cart' %}">
+    <button>View Cart</button>
+</a>
