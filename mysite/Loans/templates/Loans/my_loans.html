@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Loans</title>
+</head>
+<body>
+<h1>My Loans</h1>
+<table border="1">
+    <tr>
+        <th>Loan ID</th>
+        <th>Order ID</th>
+        <th>Loan Amount</th>
+        <th>Status</th>
+        <th>Total Payable</th>
+    </tr>
+    {% for loan in loans %}
+    <tr>
+        <td>{{ loan.id }}</td>
+        <td>{{ loan.order.id }}</td>
+        <td>${{ loan.loan_amount }}</td>
+        <td>{{ loan.status }}</td>
+        <td>${{ loan.total_payable }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

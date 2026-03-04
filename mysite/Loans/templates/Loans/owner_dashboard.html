@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Owner Dashboard</title>
+</head>
+<body>
+<a href="{% url 'completed_loans' %}">View Completed Loans</a>
+<h1>Owner Dashboard - Loans</h1>
+<table border="1">
+    <tr>
+        <th>Loan ID</th>
+        <th>Customer</th>
+        <th>Items Purchased</th> <!-- NEW COLUMN -->
+        <th>Total Payable</th>
+        <th>Total Paid</th>
+        <th>Remaining</th>
+        <th>Profit</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for loan_data in loans_data %}
+    <tr>
+        <td>{{ loan_data.loan.id }}</td>
+        <td>{{ loan_data.loan.order.customer_name }}</td>
+        <td>{{ loan_data.items_info }}</td> <!-- Show items + quantity -->
+        <td>{{ loan_data.total_payable }}</td>
+        <td>{{ loan_data.total_paid }}</td>
+        <td>{{ loan_data.remaining }}</td>
+        <td>{{ loan_data.profit }}</td>
+        <td>{{ loan_data.loan.status }}</td>
+        <td>
+            {% if loan_data.loan.status == "pending" %}
+                <a href="{% url 'approve_loan' loan_data.loan.id %}">Approve</a> |
+                <a href="{% url 'reject_loan' loan_data.loan.id %}">Reject</a>
+            {% elif loan_data.loan.status == "approved" %}
+                <a href="{% url 'add_payment' loan_data.loan.id %}">Add Payment</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<h2>Business Analytics</h2>
+<table border="1">
+    <tr>
+        <th>Metric</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>Total Loan Amount (Including Interest)</td>
+        <td>${{ analytics.total_payable }}</td>
+    </tr>
+    <tr>
+        <td>Total Paid</td>
+        <td>${{ analytics.total_paid }}</td>
+    </tr>
+    <tr>
+        <td>Total Remaining</td>
+        <td>${{ analytics.total_remaining }}</td>
+    </tr>
+    <tr>
+        <td>Total Profit Earned</td>
+        <td>${{ analytics.total_profit }}</td>
+    </tr>
+    <tr>
+        <td>Active Loans</td>
+        <td>{{ analytics.active_loans }}</td>
+    </tr>
+    <tr>
+        <td>Completed Loans</td>
+        <td>{{ analytics.completed_loans }}</td>
+    </tr>
+</table>
+<a href = "{% url 'profile' %}">View Profile</a>

@@ -1,0 +1,29 @@
+<h1>Completed Loans</h1>
+
+<a href="{% url 'owner_dashboard' %}">Back to Active Loans</a>
+
+<table border="1">
+    <tr>
+        <th>Loan ID</th>
+        <th>Customer</th>
+        <th>Total Payable</th>
+        <th>Total Paid</th>
+        <th>Status</th>
+        <th>Profit</th>
+    </tr>
+
+    {% for loan in loans %}
+    <tr>
+        <td>{{ loan.id }}</td>
+        <td>{{ loan.order.customer_name }}</td>
+        <td>{{ loan.total_payable }}</td>
+        <td>{{ loan.total_paid }}</td>
+        <td>{{ loan.status }}</td>
+        <td>{{ loan.profit_earned }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No completed loans yet.</td>
+    </tr>
+    {% endfor %}
+</table>

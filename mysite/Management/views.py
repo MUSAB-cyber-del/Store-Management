@@ -32,37 +32,67 @@ def CreateOrderView(request, item_id):
     return redirect('item_list')    
 
 
-def CheckoutView(request):
+# def CheckoutView(request):
 
+#     cart = request.session.get('cart', {})
+
+#     if not cart:
+#         return redirect('item_list')
+    
+#     order = Order.objects.create(
+#         customer_name = request.user.username if request.user.is_authenticated else "Anonymous",
+#         order_date = timezone.now()
+#     )
+
+#     total_price = 0
+#     for item_id , quantity in cart.items():
+#         item=get_object_or_404(Items,id=item_id)
+#         if item.Item_Quantity >= quantity:
+#             price = item.Sales_price if item.Sales_price > 0 else item.Item_price
+
+#             OrderItem.objects.create(
+#                 order = order,
+#                 item=item,
+#                 quantity = quantity,
+#                 price_at_purchase = price
+#             )
+#             item.Item_Quantity -= quantity
+#             item.save()
+#             total_price += price * quantity
+#     request.session['cart'] = {}
+#     request.session.modified = True
+#     return redirect('receipt', pk=order.id)
+
+# Management/views.py (CheckoutView stays mostly same)
+def CheckoutView(request):
     cart = request.session.get('cart', {})
 
     if not cart:
         return redirect('item_list')
     
     order = Order.objects.create(
-        customer_name = request.user.username if request.user.is_authenticated else "Anonymous",
-        order_date = timezone.now()
+        customer_name=request.user.username if request.user.is_authenticated else "Anonymous",
+        order_date=timezone.now()
     )
 
-    total_price = 0
-    for item_id , quantity in cart.items():
-        item=get_object_or_404(Items,id=item_id)
+    for item_id, quantity in cart.items():
+        item = get_object_or_404(Items, id=item_id)
         if item.Item_Quantity >= quantity:
             price = item.Sales_price if item.Sales_price > 0 else item.Item_price
-
             OrderItem.objects.create(
-                order = order,
+                order=order,
                 item=item,
-                quantity = quantity,
-                price_at_purchase = price
+                quantity=quantity,
+                price_at_purchase=price
             )
             item.Item_Quantity -= quantity
             item.save()
-            total_price += price * quantity
+    
     request.session['cart'] = {}
     request.session.modified = True
-    return redirect('receipt', pk=order.id)
 
+    # Redirect to receipt page where user can request loan
+    return redirect('receipt', pk=order.id)
 
 def ReceiptDetailView(request, pk):
 

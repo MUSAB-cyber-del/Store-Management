@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Payment</title>
+</head>
+<body>
+<h1>Add Payment for Loan #{{ loan.id }}</h1>
+<form method="post">
+    {% csrf_token %}
+    <label>Amount Paid:</label>
+    <input type="number" name="amount_paid" step="0.01" required>
+    <button type="submit">Submit Payment</button>
+</form>
+<a href="{% url 'owner_dashboard' %}">Back to Dashboard</a>
+</body>
+</html>

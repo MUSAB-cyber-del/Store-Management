@@ -1,22 +1,38 @@
-<h1>Receipt</h1>
+<!-- Management/templates/Management/receipt.html -->
+<h1>Receipt for Order #{{ order.id }}</h1>
+<p>Customer: {{ order.customer_name }}</p>
+<p>Order Date: {{ order.order_date }}</p>
+<p>Total: ${{ total_price }}</p>
 
-<p>Customer: {{ customer_name }}</p>
-<p>Date: {{ order_date }}</p>
+<h2>Items:</h2>
+<ul>
+    {% for item in order_items %}
+        <li>{{ item.item_name }} x {{ item.purchased_quantity }} = ${{ item.price }}</li>
+    {% endfor %}
+</ul>
 
-<hr>
-
-{% for item in order_items %}
-    <p>
-        Item: {{ item.item_name }} <br>
-        Purchased Quantity: {{ item.purchased_quantity }} <br>
-        Price: {{ item.price }} <br>
-        Remaining Stock: {{ item.remaining_stock }}  
-    </p>
-    <hr>
-{% endfor %}
-
-<h3>Total Price: {{ total_price }}</h3>
-
-<a href="{% url 'create_loan' order_id=order.id %}">
-    <button>Request Loan</button>
-</a>
+{% comment %}
+Show loan request button if no loan exists yet
+{% endcomment %}
+{% if not order.loan_set.exists %}
+    <form method="post" action="{% url 'request_loan' order.id %}">
+        {% csrf_token %}
+        <button type="submit">Request Loan</button>
+    </form>
+{% else %}
+    {% with loan=order.loan_set.first %}
+        <h2>Loan Status</h2>
+        {% if loan.status == 'pending' %}
+            <p>Your loan request is <strong>pending approval</strong>.</p>
+        {% elif loan.status == 'approved' %}
+            <p>Your loan request has been <strong>approved</strong>!</p>
+            <p>Loan Amount: ${{ loan.loan_amount }}</p>
+            <p>Duration: {{ loan.duration_months }} month(s)</p>
+            <p>Interest Rate: {{ loan.interest_rate }}%</p>
+            <p>Total Payable: ${{ loan.total_payable }}</p>
+        {% elif loan.status == 'rejected' %}
+            <p>Your loan request has been <strong>rejected</strong>.</p>
+            <a href="{% url 'item_list' %}">Back to Items</a>
+        {% endif %}
+    {% endwith %}
+{% endif %}
